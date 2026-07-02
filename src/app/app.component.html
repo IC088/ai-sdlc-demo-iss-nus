@@ -6,15 +6,9 @@
 
   <div class="input-zone">
     <form class="pill-form" (ngSubmit)="submit()">
-      <input
-        class="pill-input"
-        type="text"
-        placeholder="https://your-very-long-url.com/goes/here"
-        [value]="urlInput()"
-        (input)="urlInput.set($any($event.target).value)"
-        autocomplete="off"
-        spellcheck="false"
-      />
+      <input class="pill-input" type="text" placeholder="https://your-very-long-url.com/goes/here"
+        [value]="urlInput()" (input)="urlInput.set($any($event.target).value)"
+        autocomplete="off" spellcheck="false" />
       <button class="pill-btn" type="submit" [disabled]="!urlValid() || submitting()">
         {{ submitting() ? 'Shortening…' : 'Shorten →' }}
       </button>
@@ -22,9 +16,7 @@
   </div>
 
   <div class="notices">
-    @if (error()) {
-      <div class="notice notice-error">{{ error() }}</div>
-    }
+    @if (error()) { <div class="notice notice-error">{{ error() }}</div> }
     @if (lastShort()) {
       <div class="notice notice-success">
         Your short link: <a [href]="lastShort()!" target="_blank">{{ lastShort() }}</a>
@@ -37,12 +29,7 @@
       <div class="links-card-header"><h2>All Links</h2></div>
       @if (links().length > 0) {
         <table>
-          <thead>
-            <tr>
-              <th>Code</th><th>Original URL</th>
-              <th style="text-align:center">Hits</th><th>Created</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Code</th><th>Original URL</th><th style="text-align:center">Hits</th><th>Created</th></tr></thead>
           <tbody>
             @for (link of links(); track link.code) {
               <tr>

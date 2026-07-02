@@ -1,6 +1,6 @@
 # Snip Design System
 
-Dark, minimal UI — deep background, warm coral/pink gradient glow, generous whitespace, pill inputs, rounded cards.
+Dark minimal UI: near-black background, warm coral/pink glow behind hero, pill-rounded chat-style input as centerpiece, generously rounded cards, clean sans-serif, lots of breathing room.
 
 ## Color Tokens
 | Token | Value | Usage |
@@ -20,22 +20,22 @@ Dark, minimal UI — deep background, warm coral/pink gradient glow, generous wh
 
 ## Typography
 - Font: `'Inter', system-ui, sans-serif`
-- Hero: `clamp(2rem, 5vw, 3.25rem)`, weight 700, tracking `-0.03em`
-- Sub: `1.05rem`, muted color
-- Base: `0.95rem` | Small: `0.82rem`
+- Hero: `clamp(2rem, 5vw, 3.25rem)` weight 700 tracking `-0.03em`
+- Sub: `1.05rem` muted | Base: `0.95rem` | Small: `0.82rem`
 
 ## Shape & Shadow
 - Pill: `9999px` | Card: `16px` | Small: `8px`
-- Card shadow: `0 1px 3px rgba(0,0,0,.5), 0 0 0 1px var(--border)`
-- Glow shadow: `0 0 32px rgba(255,107,53,.18), 0 0 0 1px var(--border-glow)`
+- Card: `0 1px 3px rgba(0,0,0,.5), 0 0 0 1px var(--border)`
+- Glow: `0 0 32px rgba(255,107,53,.18), 0 0 0 1px var(--border-glow)`
+- Button: `0 4px 20px rgba(255,107,53,.35)`
 
 ## Element Mapping
 | Element | Role |
 |---|---|
-| `<h1>` | Hero headline, centered |
-| Tagline | Muted subline |
-| URL `<form>` | Pill input, centerpiece |
-| Submit button | Gradient pill, attached to input |
-| Success notice | Green-tinted card |
-| Error notice | Red-tinted card |
-| Links table | Surface card with rounded corners |
+| `<h1>` | Hero headline, centered, `--text-hero` |
+| Tagline | Muted subline, `--text-sub` |
+| URL `<form>` | Pill input centerpiece in glow zone |
+| Submit button | Gradient pill attached to input |
+| Success notice | Rounded card, green tint |
+| Error notice | Rounded card, red/pink tint |
+| Links table | Surface card, `--radius-card` |

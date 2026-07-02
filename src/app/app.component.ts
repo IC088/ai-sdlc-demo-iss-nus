@@ -29,10 +29,7 @@ export class AppComponent implements OnInit {
   ngOnInit() { this.loadLinks(); }
 
   loadLinks() {
-    this.svc.getLinks().subscribe({
-      next: (data) => this.links.set(data),
-      error: () => {}
-    });
+    this.svc.getLinks().subscribe({ next: (data) => this.links.set(data), error: () => {} });
   }
 
   submit() {
@@ -48,8 +45,7 @@ export class AppComponent implements OnInit {
         this.loadLinks();
       },
       error: (err) => {
-        const msg = err?.error?.error ?? err?.message ?? 'Network error';
-        this.error.set(msg);
+        this.error.set(err?.error?.error ?? err?.message ?? 'Network error');
         this.submitting.set(false);
       }
     });
