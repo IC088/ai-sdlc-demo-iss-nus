@@ -4,7 +4,7 @@ Zero-dependency Node.js CLI for the Snip URL shortener.
 
 ## Usage
 
-```bash
+```
 snip add <url>     # Shorten a URL
 snip ls            # List all links
 snip open <code>   # Open in browser

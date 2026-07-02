@@ -69,16 +69,14 @@ async function cmdOpen(code) {
 
 function usage() {
   process.stdout.write(
-`Snip CLI — tiny URL shortener client
-
-Usage:
-  snip add <url>    Shorten a URL; prints the short link
-  snip ls           List all links (code / hits / original URL)
-  snip open <code>  Open a short code in your default browser
-
-Config:
-  SNIP_API env var  Backend base URL (default: http://localhost:3000)
-`);
+    'Snip CLI -- tiny URL shortener client\n\n' +
+    'Usage:\n' +
+    '  snip add <url>    Shorten a URL; prints the short link\n' +
+    '  snip ls           List all links (code / hits / original URL)\n' +
+    '  snip open <code>  Open a short code in your default browser\n\n' +
+    'Config:\n' +
+    '  SNIP_API env var  Backend base URL (default: http://localhost:3000)\n'
+  );
 }
 
 (async () => {
