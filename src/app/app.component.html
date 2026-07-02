@@ -1,0 +1,62 @@
+<div class="page">
+  <header class="hero">
+    <h1 class="hero-title">✂️ Snip</h1>
+    <p class="hero-sub">Paste a long URL. Get a short one. That's it.</p>
+  </header>
+
+  <div class="input-zone">
+    <form class="pill-form" (ngSubmit)="submit()">
+      <input
+        class="pill-input"
+        type="text"
+        placeholder="https://your-very-long-url.com/goes/here"
+        [value]="urlInput()"
+        (input)="urlInput.set($any($event.target).value)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button class="pill-btn" type="submit" [disabled]="!urlValid() || submitting()">
+        {{ submitting() ? 'Shortening…' : 'Shorten →' }}
+      </button>
+    </form>
+  </div>
+
+  <div class="notices">
+    @if (error()) {
+      <div class="notice notice-error">{{ error() }}</div>
+    }
+    @if (lastShort()) {
+      <div class="notice notice-success">
+        Your short link: <a [href]="lastShort()!" target="_blank">{{ lastShort() }}</a>
+      </div>
+    }
+  </div>
+
+  <section class="links-section">
+    <div class="links-card">
+      <div class="links-card-header"><h2>All Links</h2></div>
+      @if (links().length > 0) {
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th><th>Original URL</th>
+              <th style="text-align:center">Hits</th><th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (link of links(); track link.code) {
+              <tr>
+                <td class="col-code"><a [href]="link.shortUrl" target="_blank">{{ link.code }}</a></td>
+                <td class="col-url" [title]="link.url">{{ link.url }}</td>
+                <td class="col-hits">{{ link.hits }}</td>
+                <td class="col-date">{{ link.createdAt | date:'MMM d, y' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <div class="empty-state">No links shortened yet — paste one above ↑</div>
+      }
+    </div>
+  </section>
+</div>
