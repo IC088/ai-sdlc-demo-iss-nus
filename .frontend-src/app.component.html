@@ -1,0 +1,50 @@
+<div class="container">
+  <h1>✂️ Snip</h1>
+
+  <form class="shorten-form" (ngSubmit)="submit()">
+    <input
+      type="text"
+      placeholder="https://example.com/long/url"
+      [value]="urlInput()"
+      (input)="urlInput.set($any($event.target).value)"
+    />
+    <button type="submit" [disabled]="!urlValid() || submitting()">
+      {{ submitting() ? 'Shortening…' : 'Shorten' }}
+    </button>
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (lastShort()) {
+    <div class="success">
+      Short link: <a [href]="lastShort()!" target="_blank">{{ lastShort() }}</a>
+    </div>
+  }
+
+  @if (links().length > 0) {
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Original URL</th>
+          <th>Hits</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (link of links(); track link.code) {
+          <tr>
+            <td><a [href]="link.shortUrl" target="_blank">{{ link.code }}</a></td>
+            <td class="original-url">{{ link.url }}</td>
+            <td>{{ link.hits }}</td>
+            <td>{{ link.createdAt | date:'short' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="empty">No links yet.</p>
+  }
+</div>
